@@ -1,0 +1,130 @@
+:root{--red:#e43a0d;--ink:#f7e8ca;--dark:#000;--pad:clamp(20px,5vw,80px);--space:clamp(80px,9vw,120px);--bg:url(../assets/chakamujica-back.JPG);font:400 16px/1.55 Inter,"Helvetica Neue","Noto Sans JP",sans-serif;color:var(--ink);background:var(--red)}
+*{box-sizing:border-box}body,h2,p,ul,dl,dd{margin:0}a,button{color:inherit}a{text-decoration:none}a:hover{text-decoration:underline}button{font:inherit}a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}[hidden]{display:none!important}body{background:linear-gradient(#37100070,#37100070),var(--bg) center/cover fixed}
+#intro{height:100svh;position:relative}#stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--red) var(--bg) center/cover}#poster{width:100%;height:100%;object-fit:contain;display:block}canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#ignite{position:absolute;top:12%;bottom:7%;width:min(68%,520px);left:50%;transform:translateX(-50%);border:0;background:transparent;cursor:pointer}#ignite span,#scroll{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(14px,1.1vw,16px);letter-spacing:.25em;font-weight:300}#scroll{bottom:8%}.skip{position:absolute;right:var(--pad);top:16px;padding:13px 0;font-size:13px}
+nav{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);background:#511707;color:var(--ink)}nav img{width:88px;display:block}nav div{display:flex;gap:clamp(12px,3vw,44px)}nav a,#venue{display:inline-flex;align-items:center;min-height:48px}main{max-width:1280px;margin:auto;padding:0 var(--pad)}main section{padding:var(--space) 0;border-bottom:1px solid #f7e8ca80;scroll-margin-top:48px}h2{font-weight:300;font-size:clamp(40px,7vw,96px);line-height:1;letter-spacing:-.045em;margin-bottom:.6em}ul{list-style:none;padding:0;display:grid;gap:24px}li{border-top:1px solid;padding-top:12px;font-size:clamp(24px,2.4vw,40px);font-weight:300}li img{width:100%;display:block;margin-bottom:12px}time{display:block;font-weight:300;font-size:clamp(40px,8vw,110px);letter-spacing:-.045em}dl{margin-top:20px}dl div{display:flex;gap:2em;padding:8px 0}dt{min-width:4em}#venue{font-size:clamp(22px,3vw,42px);text-decoration:underline;text-underline-offset:.2em}footer{padding:var(--space) var(--pad);text-align:center}footer img{width:min(360px,75%)}@media(min-width:760px){:root{--bg:url(../assets/chakamujica-back-pc.JPG)}ul{grid-template-columns:repeat(3,1fr)}}
+.preparing #stage{background:#000}.preparing #poster{visibility:hidden}
+:root{font-size:15px}
+#stage{isolation:isolate}#poster{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,transparent 32%,#42130488 110%),var(--bg) center/cover}
+.hero-logo,.hero-hand{position:absolute;left:50%;transform:translateX(-50%);object-fit:contain}.hero-logo{top:7%;width:min(62vw,410px,46svh);z-index:1}.hero-hand{bottom:0;height:min(94svh,139vw);width:auto;max-width:none}
+.corner{position:absolute;width:clamp(28px,4.5vw,65px);opacity:.85}.c0{left:3%;top:3%}.c1{right:3%;top:3%;transform:scaleX(-1)}.c2{bottom:3%;right:3%;transform:rotate(180deg)}.c3{bottom:3%;left:3%;transform:scaleY(-1)}
+#flash{position:absolute;inset:0;z-index:1;background:#fffdf7;opacity:0;pointer-events:none}.skip{z-index:2}#ignite{touch-action:none;user-select:none;-webkit-user-select:none}
+body{background:radial-gradient(ellipse at 50% 20%,#f1813715 5%,#3f090a99 100%),linear-gradient(120deg,#2e090b77,transparent 50%,#34080a66),var(--bg) center/cover fixed}
+h2{text-align:center;font-size:clamp(32px,5.1vw,70px)}li{font-size:clamp(21px,2vw,32px)}time{font-size:clamp(36px,6.8vw,88px)}#venue{font-size:clamp(20px,2.4vw,32px)}nav{font-size:.92rem}#ignite span,#scroll{font-size:clamp(12px,.95vw,14px)}
+
+/* Keep all poster layers beneath the dissolve canvas. */
+#poster{isolation:isolate}
+.hero-logo{top:21%;width:min(76vw,52svh)}
+.corner{width:clamp(48px,7vw,100px);scale:1 -1}
+.skip:not(:focus-visible){clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}
+#ignite.explore{top:17%;bottom:24%;width:min(55%,430px);touch-action:pan-y;cursor:grab}
+#ignite.explore:active{cursor:grabbing}
+@media(min-width:760px){.hero-logo{top:6%;width:min(43vw,530px,61svh)}}
+
+footer{padding-bottom:24px}.credit{display:block;margin-top:48px;font-size:11px;letter-spacing:.04em}
+
+
+
+/* Ver.1.1 · printed type on a continuous red field */
+:root{
+ --display:clamp(40px,5.8vw,84px);--date-size:clamp(39px,8.3vw,126px);
+ --band-type:clamp(24px,2.5vw,32px);--body-type:clamp(16px,1.2vw,18px);
+ --nav-tone:rgba(150,33,9,.94);--section-gap:clamp(76px,9.2vw,145px);
+ --group-gap:clamp(26px,4vw,64px);--reading:1.85;--tracking:.015em;--light:300
+}
+body{font-size:var(--body-type);letter-spacing:var(--tracking);line-height:var(--reading);
+ background:linear-gradient(110deg,rgba(156,23,3,.30),rgba(221,51,6,.12) 55%,rgba(151,24,4,.28)),var(--bg) center/cover fixed,var(--red)}
+nav{background:linear-gradient(to bottom,var(--nav-tone) 0%,rgba(166,35,8,.82) 66%,transparent 100%);padding-bottom:12px;font-size:clamp(14px,1.05vw,16px)}
+nav div{gap:clamp(16px,3vw,48px)}
+#ignite{bottom:15%}#ignite span{bottom:0;font-size:clamp(13px,1.1vw,14px);letter-spacing:.24em;text-shadow:0 1px 8px #000}
+#poster{background:radial-gradient(ellipse at 50% 40%,transparent 40%,#7b201b45 100%),var(--bg) center/cover}
+main{width:min(100%,1400px);max-width:none}
+main section{padding:clamp(52px,6.5vw,104px) 0 var(--section-gap)}
+h2{font-size:var(--display);font-weight:var(--light);margin:0 0 var(--group-gap);letter-spacing:-.045em}
+#information{text-align:center;padding-top:clamp(34px,4.3vw,68px);padding-bottom:clamp(66px,8vw,120px)}
+time{display:flex;justify-content:center;align-items:baseline;gap:.3em;line-height:1.02;font-size:var(--date-size);font-weight:var(--light);letter-spacing:-.055em;font-variant-numeric:lining-nums}
+time span{font-size:clamp(20px,.46em,54px);letter-spacing:.04em}
+.show-times{margin:clamp(16px,1.6vw,24px) 0 0;font-size:clamp(16px,1.5vw,21px);letter-spacing:.04em}
+.venue-line{margin-top:clamp(30px,3vw,44px);font-size:clamp(20px,2.2vw,31px);letter-spacing:.08em}
+#concept{--copy-size:clamp(15px,1.15vw,17px);padding-block:clamp(64px,8vw,122px) clamp(96px,12vw,174px)}
+#concept p{max-width:calc(36 * var(--copy-size));margin-inline:auto;text-align:left}
+#concept p:first-of-type{font-size:clamp(20px,2vw,24px);font-weight:400;line-height:1.75;letter-spacing:.025em;text-wrap:balance}
+#concept .concept-copy{margin-top:1.6em;font-size:var(--copy-size);line-height:2;letter-spacing:.035em}
+#concept p:first-of-type + .concept-copy{margin-top:clamp(36px,4vw,60px)}
+
+#artists ul{gap:clamp(24px,3.4vw,55px)}
+#artists li{font-size:var(--band-type);padding-top:18px;letter-spacing:-.012em;line-height:1.4}
+
+@media(min-width:760px){
+ .hero-hand{height:min(98svh,80vw)}.hero-logo{top:7%;width:min(40vw,57svh)}
+ #poster::before{content:"";position:absolute;inset:0;border:clamp(7px,1.25svh,13px) solid transparent;border-image:url(../assets/chakamujica-frame-end-04.svg) 4 stretch;box-sizing:border-box;pointer-events:none}
+ 
+}
+main{position:relative;isolation:isolate}main section{position:relative;z-index:1}
+.live-air{position:absolute;inset:0 calc((100% - 100vw)/2 + 9px);overflow:hidden;pointer-events:none}
+.live-air::before{content:"";position:absolute;inset:-4%;background:radial-gradient(ellipse at 24% 33%,#ff87311b,transparent 40%),radial-gradient(ellipse at 78% 73%,#76180835,transparent 36%);animation:air-current 11s ease-in-out infinite alternate}
+.live-air i{position:absolute;width:2px;height:2px;border-radius:50%;background:#ffd199;box-shadow:0 0 5px #ff903c}
+.live-air i{animation:ember-rise 8s ease-in-out infinite}.live-air:not(.active) i,.live-air:not(.active)::before{animation-play-state:paused}
+@keyframes air-current{to{transform:translate(2%,-2%) scale(1.03)}}
+@keyframes ember-rise{0%,100%{opacity:0;transform:translate(0,22px)}45%{opacity:.52}94%{opacity:0;transform:translate(var(--drift),-44px)}}
+@media(prefers-reduced-motion:reduce){.live-air{display:none}}
+/* Paint the scene to the viewport edge throughout the intro and scroll. */
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+#ignite{--hint-delay:3s;--hint-cycle:6.4s;--hint-size:clamp(74px,9vmin,94px)}
+.gated #ignite::before,.gated #ignite::after{
+ position:absolute;left:50%;top:46%;translate:-50% -50%;pointer-events:none;color:var(--ink);opacity:0
+}
+.gated #ignite::before,.gated #ignite::after{
+ content:"";width:var(--hint-size);height:var(--hint-size);border:1px solid currentColor;border-radius:50%
+}
+.gated #ignite::before{
+ content:"TAP";display:grid;place-items:center;font-size:clamp(14px,1.7vmin,18px);letter-spacing:.14em;
+ animation:hint-breathe var(--hint-cycle) ease-in-out var(--hint-delay) infinite
+}
+.gated #ignite::after{border-width:2px;animation:hint-ripple 3.8s ease-out var(--hint-delay) infinite}
+@keyframes hint-breathe{0%,100%{opacity:.32}45%,60%{opacity:.78}}
+@keyframes hint-ripple{0%{scale:.96;opacity:0}12%{opacity:.65}75%{opacity:.20}100%{scale:1.8;opacity:0}}
+#back-top{
+ --prep-ms:240;--hold-ms:350;--fire-ms:70;--settle-ms:200;--prep-deg:-8;--recoil-deg:19;
+ --fade:300ms;opacity:0;visibility:hidden;transition:opacity var(--fade) ease,visibility 0s var(--fade);
+ position:fixed;z-index:5;right:max(10px,env(safe-area-inset-right));bottom:0;
+ width:clamp(86px,9vw,140px);height:auto;line-height:0;
+ padding:0;background:transparent;border:0;color:var(--ink);cursor:pointer;
+ font-size:12px;letter-spacing:.14em;text-shadow:0 1px 3px #351208
+}
+#back-top.is-visible{opacity:1;visibility:visible;transition-delay:0s}
+@media(prefers-reduced-motion:reduce){#back-top{--fade:0ms}}
+#back-top img{display:block;width:100%;height:auto;filter:drop-shadow(0 1px 2px #351208);transform-origin:50% 85%}
+#back-top span{position:absolute;top:24%;transform:translateY(-100%);line-height:1;left:0;width:100%;text-align:center}
+html.gated,html.gated body{overflow:hidden;overscroll-behavior:none}.gated :is(nav,main,footer){display:none}
+.static-start #stage{background:#090605 url(../assets/chakamujica-main-black.jpg) center 42%/auto 46% no-repeat}.static-start #poster{visibility:hidden}
+#ignite span{font-size:clamp(16px,1.5vw,20px);opacity:1;color:var(--ink)}
+
+#poster::before{display:none}#poster{--frame-edge:3px;--frame-inner-gap:0px;--frame-w:calc(100% - 2 * var(--frame-edge));--rim-x:calc(var(--frame-edge) + var(--frame-w) * .014112);--rim-y:calc(var(--frame-edge) + var(--frame-w) * .022577);--corner-gap:clamp(2px,.42vmin,6px)}
+.outer-print{position:absolute;z-index:4;inset:var(--frame-edge);width:var(--frame-w);height:var(--frame-w);pointer-events:none}
+.hand-window{position:absolute;inset:calc(var(--rim-y) + var(--frame-inner-gap)) calc(var(--rim-x) + var(--frame-inner-gap));overflow:hidden;pointer-events:none}
+.hand-window .hero-hand{bottom:0}
+.c0,.c3{left:calc(var(--rim-x) + var(--corner-gap))}.c1,.c2{right:calc(var(--rim-x) + var(--corner-gap))}
+.c0,.c1{top:calc(var(--rim-y) + var(--corner-gap))}.c2,.c3{bottom:calc(var(--rim-y) + var(--corner-gap))}
+@media(min-width:760px){#poster{--frame-edge:5px}}
+@media(prefers-reduced-motion:reduce){.gated #ignite::after{display:none}.gated #ignite::before{animation:hint-still 1ms linear var(--hint-delay) both}}
+@keyframes hint-still{from{opacity:0}to{opacity:.72}}
+
+#intro-skip{position:absolute;z-index:3;right:var(--pad);top:12px;min-height:44px;border:0;background:transparent;color:var(--ink);font-size:13px;cursor:pointer}html:not(.gated) #intro-skip{display:none}
+
+@media(max-width:759px){
+ #poster{--mobile-rim:5px;--rim-x:calc(var(--frame-edge) + var(--mobile-rim));--rim-y:var(--rim-x)}
+ .outer-print{display:none}
+ #poster::after{content:"";position:absolute;inset:var(--frame-edge);z-index:4;pointer-events:none;box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 3px var(--red),inset 0 0 0 var(--mobile-rim) var(--ink)}
+}
+
+.interaction-embers{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:11}
+.interaction-embers i{position:absolute;pointer-events:none}
+.interaction-embers .spark{width:1.5px;height:1.5px;background:#ff5725;border-radius:40%;box-shadow:0 0 2px #fa3e16}
+.flame-wisp{width:21px;height:11px;margin:-5px 0 0 -11px;border-radius:78% 38% 42% 64% / 58% 56% 44% 48%;background:radial-gradient(ellipse at 78% 50%,#fff4c6 3%,#ffca67 18%,#ff7625 42%,#f0390e99 66%,transparent 78%);filter:drop-shadow(0 0 3px #ff732a)}
+@media(prefers-reduced-motion:reduce){.interaction-embers{display:none}}
+
+nav{--prep-ms:135;--hold-ms:140;--fire-ms:55;--settle-ms:150;--prep-deg:-6;--recoil-deg:13}
+nav .action-hand{position:absolute;bottom:100%;right:0;width:42px;pointer-events:none;transform-origin:50% 85%}
+nav a{position:relative}
+.credit{text-wrap:balance}

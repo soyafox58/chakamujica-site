@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_ロゴ" data-name="ロゴ" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 283.46 177.17">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #f7e8ca;
+      }
+
+      .cls-2 {
+        fill: #e43a0d;
+      }
+    </style>
+  </defs>
+  <path class="cls-1" d="M279.46,4v169.17H4V4h275.46M283.46,0H0v177.17h283.46V0h0Z"/>
+  <path class="cls-2" d="M280.76,2.56v172.04H2.7V2.56h278.06M281.75,1.58H1.72v174.01h280.03V1.58h0Z"/>
+</svg>
