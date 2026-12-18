@@ -1,26 +1,12 @@
 import * as T from './vendor/three.module.js'
 import {scene as cfg} from './scene-config.js'
 import {motion as m} from './motion-config.js'
-async function loadBackgroundLogo(){
- const response=await fetch('./assets/chakamujica-logo-white.svg')
- if(!response.ok)throw new Error('ロゴ画像の読み込みに失敗しました')
- const svg=new DOMParser().parseFromString(await response.text(),'image/svg+xml').documentElement
- const width=1536,height=Math.round(width*156.17/375.28)
- svg.setAttribute('width',String(width));svg.setAttribute('height',String(height))
- const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}))
- try{
-   const img=new Image();img.src=url;await img.decode()
-   const surface=document.createElement('canvas');surface.width=width;surface.height=height
-   surface.getContext('2d').drawImage(img,0,0,width,height)
-   return new T.CanvasTexture(surface)
- }finally{URL.revokeObjectURL(url)}
-}
 export async function start(reduced,expired,unlock,staticStart){
  const get=id=>document.getElementById(id)
  const canvas=document.querySelector('canvas'),stage=get('stage'),intro=get('intro'),poster=get('poster'),button=get('ignite'),cue=get('scroll')
  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true}),world=new T.Scene()
  const camera=new T.PerspectiveCamera(cfg.fov,1,m.nearClip,60),loader=new T.TextureLoader()
- const textures=await Promise.all(['main-black.jpg','main.jpg',matchMedia('(min-width:760px)').matches?'back-pc.JPG':'back.JPG'].map(n=>loader.loadAsync('./assets/chakamujica-'+n)).concat(loadBackgroundLogo())).catch(e=>{renderer.dispose();throw e})
+ const textures=await Promise.all(['main-black.jpg','main.jpg',matchMedia('(min-width:760px)').matches?'back-pc.JPG':'back.JPG','logo-white.png'].map(n=>loader.loadAsync('./assets/chakamujica-'+n))).catch(e=>{renderer.dispose();throw e})
  if(expired()||reduced.matches){renderer.dispose();textures.forEach(t=>t.dispose());return}
  textures.forEach(t=>t.colorSpace=T.SRGBColorSpace)
  const [black,red,bg,logo]=textures
