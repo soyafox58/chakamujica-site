@@ -189,7 +189,8 @@ function staticStart(){
 el('#intro-skip').addEventListener('click',()=>{
  unlock();el('#ignite').hidden=true
  window.dispatchEvent(new Event('intro-skip'))
- el('#information').focus()
+ intro.focus({preventScroll:true})
+ window.scrollTo({top:0,left:0,behavior:'instant'})
 })
 if(reduced.matches)staticStart()
 else{
