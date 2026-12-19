@@ -262,7 +262,11 @@ export async function start(reduced,expired,unlock,staticStart){
  float cloud=exp(-dot(p,p)*10.)*(.79+.14*sin(p.x*13.+p.y*7.+clock*.23)+.07*sin(p.y*23.-clock*.14));
  vec3 ink=mix(vec3(1.,.28,.075)*mist*cloud,texture2D(bg,uv).rgb,heat);
  float w=min(logoWidth,2.1/ratio);vec2 pLogo=(v-vec2(.5,.5))*vec2(1./w,1./(ratio*w/2.403))+.5;
- if(all(greaterThanEqual(pLogo,vec2(0.)))&&all(lessThanEqual(pLogo,vec2(1.)))){vec4 stamp=texture2D(logo,pLogo);ink=mix(ink,stamp.rgb,stamp.a*logoMix);}
+ // Feather the cropped PNG shadow only on the post-ignition backdrop.
+ vec2 edge=min(pLogo,1.-pLogo)*vec2(2.403,1.);
+ float fade=smoothstep(.002,.036,min(edge.x,edge.y));
+ vec4 stamp=texture2D(logo,pLogo);
+ ink=mix(ink,stamp.rgb,stamp.a*logoMix*fade);
  gl_FragColor=vec4(ink,1.);
  #include <colorspace_fragment>
  }`})

@@ -63,6 +63,51 @@ el('#access .station').textContent=data.venue.access
 const mapQuery=encodeURIComponent(data.venue.name+' '+data.venue.address.replace(/\s+/g,' '))
 el('.map-link').href='https://www.google.com/maps/search/?api=1&query='+mapQuery
 el('.venue-map').src='https://maps.google.com/maps?q='+mapQuery+'&z=16&output=embed'
+const goodsDialog=el('#goods-dialog')
+const goodsDetail=el('.goods-detail')
+function goodsPhoto(parent,product){
+ const media=add('div',parent,'coming soon...')
+ media.className='goods-media'
+ if(!product.photo)return
+ const image=new Image()
+ image.alt=product.photoAlt||product.name||''
+ image.loading=parent===goodsDetail?'eager':'lazy'
+ image.addEventListener('load',()=>media.replaceChildren(image),{once:true})
+ image.addEventListener('error',()=>image.remove(),{once:true})
+ media.append(image)
+ image.src=product.photo
+}
+function showGoods(product,price){
+ goodsDetail.replaceChildren()
+ goodsPhoto(goodsDetail,product)
+ add('h3',goodsDetail,product.name||'Goods').id='goods-title'
+ if(price)add('p',goodsDetail,price).className='goods-price'
+ if(product.description)add('p',goodsDetail,product.description)
+ if(product.details)add('p',goodsDetail,product.details)
+ if(!product.description&&!product.details)add('p',goodsDetail,'商品の詳細は後日お知らせします。')
+ goodsDialog.showModal()
+ goodsDialog.scrollTop=0
+}
+goodsDialog.addEventListener('click',event=>{
+ if(event.target!==goodsDialog)return
+ const r=goodsDialog.getBoundingClientRect()
+ if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)goodsDialog.close()
+})
+for(const [index,product] of (data.goods??[]).entries()){
+ const item=add('li',el('#goods ul'),'')
+ const price=Number.isFinite(product.price)?product.price.toLocaleString('ja-JP')+'円':''
+ if(index===3&&!product.name&&!product.photo&&!price&&!product.description&&!product.details)item.className='goods-spare'
+ goodsPhoto(item,product)
+ if(product.name)add('h3',item,product.name)
+ if(price)add('p',item,price).className='goods-price'
+ if(product.description)add('p',item,product.description)
+ const open=add('button',item,'')
+ open.type='button'
+ open.setAttribute('aria-label',(product.name||'グッズ'+(index+1))+'の詳細を見る')
+ open.setAttribute('aria-haspopup','dialog')
+ open.setAttribute('aria-controls','goods-dialog')
+ open.addEventListener('click',()=>showGoods(product,price))
+}
 for(const notice of data.notices??[])add('li',el('#notes ul'),notice)
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const backTop=el('#back-top')

@@ -52,7 +52,7 @@ time span{font-size:clamp(20px,.46em,54px);letter-spacing:.04em}
 #concept p:first-of-type + .concept-copy{margin-top:clamp(36px,4vw,60px)}
 
 #artists ul{gap:clamp(24px,3.4vw,55px)}
-#artists li{font-size:var(--band-type);padding-top:18px;letter-spacing:-.012em;line-height:1.4}
+#artists li{border-top:0;font-size:var(--band-type);padding-top:18px;letter-spacing:-.012em;line-height:1.4}
 
 @media(min-width:760px){
  .hero-hand{height:min(98svh,80vw)}.hero-logo{top:7%;width:min(40vw,57svh)}
@@ -113,6 +113,10 @@ html.gated,html.gated body{overflow:hidden;overscroll-behavior:none}.gated :is(n
 #intro-skip{position:absolute;z-index:3;right:var(--pad);top:12px;min-height:44px;border:0;background:transparent;color:var(--ink);font-size:13px;cursor:pointer}html:not(.gated) #intro-skip{display:none}
 
 @media(max-width:759px){
+ /* Keep the paper and atmospheric light continuous at both viewport edges. */
+ body{background:transparent;isolation:isolate}
+ body::before{content:"";position:fixed;inset:-1px;z-index:-1;pointer-events:none;background:linear-gradient(110deg,rgba(156,23,3,.30),rgba(221,51,6,.12) 55%,rgba(151,24,4,.28)),var(--bg) center/cover no-repeat,var(--red)}
+ .live-air{inset:0}
  #poster{--mobile-rim:5px;--rim-x:calc(var(--frame-edge) + var(--mobile-rim));--rim-y:var(--rim-x)}
  .outer-print{display:none}
  #poster::after{content:"";position:absolute;inset:var(--frame-edge);z-index:4;pointer-events:none;box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 3px var(--red),inset 0 0 0 var(--mobile-rim) var(--ink)}

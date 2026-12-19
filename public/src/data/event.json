@@ -26,6 +26,12 @@
     "address": "〒530-0057 大阪府大阪市北区曽根崎2丁目1-12\n国道ビル ラ・オカシオン B1F",
     "access": "Osaka Metro 谷町線「東梅田駅」4番出口から徒歩約5〜6分\nJR東西線「北新地駅」から徒歩約6分\nJR「大阪駅」中央南口から徒歩約10分"
   },
+  "goods": [
+    { "name": null, "photo": null, "photoAlt": null, "price": null, "description": null, "details": null },
+    { "name": null, "photo": null, "photoAlt": null, "price": null, "description": null, "details": null },
+    { "name": null, "photo": null, "photoAlt": null, "price": null, "description": null, "details": null },
+    { "name": null, "photo": null, "photoAlt": null, "price": null, "description": null, "details": null }
+  ],
   "tickets": {
     "tiers": [
       {
